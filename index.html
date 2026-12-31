@@ -46,7 +46,7 @@ function frame(){
  const b=(t-D.first)/D.beat,pulse=b>0?Math.pow(1-b%1,4):0,bar=b>0?Math.pow(1-(b%4)/4,8):0;
  let n=0;S.forEach((s,i)=>{if(t>=s[0])n=i});
  const nm=(nameBox.value.trim()||'you').slice(0,20);
- const [st,big,sm,img,calm]=S[n],age=t-st,hot=t>=drop&&t<drop+D.beat*12;
+ let [st,big,sm,img,calm]=S[n],age=t-st,hot=t>=drop&&t<drop+D.beat*12;
  big=big.replace('{n}',nm);sm=sm.replace('{n}',nm);
  const k=calm?.25:1;
  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';
